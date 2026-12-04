@@ -1,0 +1,39 @@
+[project]
+name = "ats-cv"
+version = "0.1.0"
+description = "ATS-friendly single-source CV generator (PDF via Typst + DOCX via python-docx)"
+requires-python = ">=3.11"
+dependencies = [
+    "jinja2>=3.1.6",
+    "pydantic[email]>=2.14.4",
+    "python-docx>=1.2.0",
+    "pyyaml>=6.0.4",
+    "rich>=15.0.0",
+    "typer>=0.29.3",
+    "typst>=0.15.2",
+]
+
+[project.scripts]
+cv = "ats_cv.cli:app"
+ats-cv = "ats_cv.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008"]

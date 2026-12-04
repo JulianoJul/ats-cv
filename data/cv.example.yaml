@@ -1,0 +1,366 @@
+# Synthetic sample master CV data for ats-cv.
+# Copy this file to data/cv.yaml (gitignored) and replace with your own details.
+
+personal:
+  name_short: "Alex Rivera"
+  name_full: "Alex Mateo Rivera Morales"
+  location:
+    en: "Austin, TX, USA (UTC-6 / CST)"
+    es: "Austin, TX, EE. UU. (UTC-6 / CST)"
+  phone: "+1 555-010-2026"
+  email: "alex.rivera@example.com"
+  linkedin: "linkedin.com/in/alex-rivera-example"
+  github: "github.com/alexrivera-example"
+  portfolio: "https://alexrivera.example.dev"
+
+summaries:
+  data_entry_en: >-
+    Detail-oriented Information Systems student with hands-on experience in structured data entry,
+    spreadsheet normalization, and record-management systems. Skilled in Excel, Google Sheets,
+    CSV/XLSX cleaning, deduplication, SQLite, and Python automation to keep operational records
+    consistent and audit-ready. Reliable remote contributor with flexible daily availability.
+  data_analyst_en: >-
+    Information Systems student and Associate Degree graduate with hands-on experience building
+    structured data pipelines, SQL-backed record systems, and automated spreadsheet cleaning
+    workflows. Proficient in Python, SQL/SQLite, Excel, Google Sheets, and Power BI for reporting,
+    validation, and process automation.
+  analista_datos_es: >-
+    Estudiante de Sistemas de Información y graduado en Tecnología de la Información con
+    experiencia práctica en estructuración de bases de datos, limpieza automatizada de hojas de
+    cálculo y visualización de métricas. Dominio de Python, SQL/SQLite, Excel, Google Sheets y
+    Power BI orientado a calidad de datos y automatización de reportes.
+
+skill_groups:
+  spreadsheets_data_ops:
+    label:
+      en: "Spreadsheets & Data Operations"
+      es: "Hojas de Cálculo y Operaciones de Datos"
+    items:
+      en:
+        - "Microsoft Excel"
+        - "Google Sheets"
+        - "CSV / XLSX Cleaning"
+        - "Data Normalization"
+        - "Validation & Deduplication"
+        - "Structured Data Entry"
+      es:
+        - "Microsoft Excel"
+        - "Google Sheets"
+        - "Limpieza CSV / XLSX"
+        - "Normalización de Datos"
+        - "Validación y Deduplicación"
+        - "Registro Estructurado"
+  databases_ops:
+    label:
+      en: "Databases & Record Systems"
+      es: "Bases de Datos y Sistemas de Registro"
+    items:
+      en:
+        - "SQL"
+        - "SQLite"
+        - "Relational Schema Design"
+        - "Audit Trails & Change History"
+        - "Search, Filtering & Export"
+      es:
+        - "SQL"
+        - "SQLite"
+        - "Modelado Relacional"
+        - "Trazabilidad y Auditoría"
+        - "Búsqueda, Filtros y Exportación"
+  automation_data_entry:
+    label:
+      en: "Automation & Tools"
+      es: "Automatización y Herramientas"
+    items:
+      en:
+        - "Python (pandas, openpyxl)"
+        - "YAML / JSON"
+        - "Bash"
+        - "Git"
+        - "Linux"
+        - "REST APIs"
+      es:
+        - "Python (pandas, openpyxl)"
+        - "YAML / JSON"
+        - "Bash"
+        - "Git"
+        - "Linux"
+        - "APIs REST"
+  analytics_visualization:
+    label:
+      en: "Analytics & Visualization"
+      es: "Analítica y Visualización"
+    items:
+      en:
+        - "Microsoft Excel"
+        - "Google Sheets"
+        - "Power BI (Working Knowledge)"
+        - "KPI Dashboards"
+        - "Exploratory Data Analysis"
+      es:
+        - "Microsoft Excel"
+        - "Google Sheets"
+        - "Power BI (Nivel Operativo)"
+        - "Tableros KPI"
+        - "Análisis Exploratorio"
+  data_preparation:
+    label:
+      en: "Data Preparation"
+      es: "Preparación de Datos"
+    items:
+      en:
+        - "CSV / XLSX Cleaning"
+        - "Normalization"
+        - "Deduplication"
+        - "Schema Validation"
+        - "ETL Scripting"
+      es:
+        - "Limpieza CSV / XLSX"
+        - "Normalización"
+        - "Deduplicación"
+        - "Validación de Esquemas"
+        - "Scripts ETL"
+  databases_analytics:
+    label:
+      en: "Databases & Querying"
+      es: "Bases de Datos y Consultas"
+    items:
+      en:
+        - "SQL"
+        - "SQLite"
+        - "Structured Storage"
+        - "Indexing & Filtering"
+        - "Backup & Recovery"
+      es:
+        - "SQL"
+        - "SQLite"
+        - "Almacenamiento Estructurado"
+        - "Indexación y Filtrado"
+        - "Respaldo y Recuperación"
+  automation_analytics:
+    label:
+      en: "Programming & Automation"
+      es: "Programación y Automatización"
+    items:
+      en:
+        - "Python"
+        - "JavaScript"
+        - "Bash"
+        - "REST APIs"
+        - "Git"
+        - "Docker"
+        - "Playwright"
+      es:
+        - "Python"
+        - "JavaScript"
+        - "Bash"
+        - "APIs REST"
+        - "Git"
+        - "Docker"
+        - "Playwright"
+
+experience:
+  - id: "northstar_intern"
+    company: "Northstar Logistics Co."
+    location:
+      en: "Austin, TX (Remote)"
+      es: "Austin, TX (Remoto)"
+    role:
+      en: "Data & Software Operations Intern"
+      es: "Pasante de Operaciones de Datos y Software"
+    start:
+      en: "Jun 2025"
+      es: "Jun 2025"
+    end:
+      en: "Aug 2025"
+      es: "Ago 2025"
+    bullet_sets:
+      data_entry_en:
+        - >-
+          Designed and delivered LedgerFlow, a modular desktop record-management application
+          replacing repetitive manual spreadsheet workflows across 6 administrative departments.
+        - >-
+          Wrote Python ingestion scripts to import, clean, validate, and normalize legacy Excel
+          workbooks into consistent relational tables with automated duplicate detection.
+        - >-
+          Implemented structured search, multi-field filtering, pagination, and clean CSV/XLSX export
+          over SQLite to support fast daily lookups and monthly reporting.
+        - >-
+          Added record change history, audit trails, scheduled backups, and end-to-end Playwright
+          checks to protect data integrity during routine updates.
+      data_analyst_en:
+        - >-
+          Built LedgerFlow, an internal 6-module operational data system consolidating fragmented
+          departmental spreadsheets into a single validated SQLite database.
+        - >-
+          Developed Python ETL scripts to clean, standardize, deduplicate, and validate incoming
+          Excel/CSV datasets prior to database loading and reporting.
+        - >-
+          Created indexed SQL queries supporting multi-criteria filtering, summary exports, and
+          traceable audit logs for administrative decision-making.
+        - >-
+          Automated regression verification with Playwright and containerized local test setups with
+          Docker to keep schema updates dependable.
+      analista_datos_es:
+        - >-
+          Desarrolló LedgerFlow, aplicación de gestión de registros de 6 módulos que reemplazó
+          hojas de cálculo manuales repetitivas en operaciones administrativas.
+        - >-
+          Implementó scripts en Python para importar, limpiar, validar y normalizar archivos Excel y
+          CSV heredados antes de su carga en una base relacional SQLite.
+        - >-
+          Construyó consultas SQL indexadas con búsqueda, filtrado múltiple, exportación tabular y
+          trazabilidad de cambios para reportes periódicos.
+        - >-
+          Integró respaldos automatizados, historial de auditoría y pruebas funcionales con
+          Playwright para asegurar consistencia e integridad de datos.
+
+projects:
+  - id: "ledgerflow_ops"
+    name:
+      en: "LedgerFlow — Document Record & Spreadsheet Normalization System"
+      es: "LedgerFlow — Sistema de Registros y Normalización de Hojas de Cálculo"
+    technologies:
+      en: ["Python", "SQLite", "SQL", "Excel / CSV", "Playwright"]
+      es: ["Python", "SQLite", "SQL", "Excel / CSV", "Playwright"]
+    bullets:
+      en:
+        - >-
+          Standardized inconsistent date, ID, and status fields across legacy workbooks into a
+          validated SQLite schema with automated error reporting.
+        - >-
+          Streamlined recurring CSV/XLSX exports and backup routines so non-technical staff could
+          retrieve verified records without manual copy-paste.
+      es:
+        - >-
+          Estandarizó formatos de fechas, códigos y estados en planillas heredadas mediante un
+          esquema SQLite validado con reportes de inconsistencias.
+        - >-
+          Simplificó exportaciones CSV/XLSX y respaldos periódicos eliminando pasos manuales de
+          copiado y pegado.
+
+  - id: "portfolio_content_system"
+    name:
+      en: "Structured Portfolio & Single-Source Content Pipeline"
+      es: "Portafolio Estructurado y Pipeline de Contenido Único"
+    technologies:
+      en: ["YAML", "Python", "Pydantic", "JSON Schema", "Git"]
+      es: ["YAML", "Python", "Pydantic", "JSON Schema", "Git"]
+    bullets:
+      en:
+        - >-
+          Modeled bilingual profile, project, and skill catalogs in schema-validated YAML to keep
+          web and document outputs synchronized from a single source of truth.
+        - >-
+          Automated validation checks on build to catch broken links, missing required fields, and
+          formatting regressions before publication.
+      es:
+        - >-
+          Modeló catálogos bilingües de perfil, proyectos y habilidades en YAML validado por
+          esquemas para mantener sincronizadas salidas web y documentales.
+        - >-
+          Automatizó comprobaciones en compilación para detectar enlaces rotos y campos faltantes
+          antes de publicar.
+
+  - id: "ledgerflow_analytics"
+    name:
+      en: "LedgerFlow — Operational Data Hub & ETL Normalization"
+      es: "LedgerFlow — Centro de Datos Operativos y Normalización ETL"
+    technologies:
+      en: ["Python", "SQLite", "SQL", "Docker", "Playwright"]
+      es: ["Python", "SQLite", "SQL", "Docker", "Playwright"]
+    bullets:
+      en:
+        - >-
+          Consolidated multi-sheet operational workbooks into normalized SQLite tables with
+          reproducible Python cleaning rules and audit logging.
+        - >-
+          Delivered filterable operational views and clean tabular exports ready for downstream
+          Excel and Power BI reporting.
+      es:
+        - >-
+          Consolidó múltiples planillas operativas en tablas SQLite normalizadas mediante reglas
+          reproducibles de limpieza en Python y registro de auditoría.
+        - >-
+          Habilitó vistas filtrables y exportaciones tabulares limpias listas para análisis en
+          Excel y Power BI.
+
+  - id: "metricpulse_store"
+    name:
+      en: "MetricPulse Store — E-Commerce Analytics & Automation"
+      es: "MetricPulse Store — Analítica de E-Commerce y Automatización"
+    technologies:
+      en: ["Python", "SQL", "Power BI", "REST APIs", "Bash"]
+      es: ["Python", "SQL", "Power BI", "APIs REST", "Bash"]
+    bullets:
+      en:
+        - >-
+          Analyzed synthetic storefront user activity, catalog engagement, and conversion funnels to
+          build clear web metrics dashboards.
+        - >-
+          Automated scheduled data pulls and formatting scripts with Python, Bash, and REST APIs to
+          reduce repetitive manual reporting tasks.
+      es:
+        - >-
+          Analizó actividad de usuarios, interacción con catálogo y embudos de conversión para
+          construir tableros claros de métricas web.
+        - >-
+          Automatizó extracción y formateo periódico de datos mediante Python, Bash y APIs REST
+          para reducir trabajo manual de reporte.
+
+education:
+  - id: "bs_info_systems"
+    degree:
+      en: "B.S. in Information Systems"
+      es: "Ingeniería en Sistemas de Información"
+    institution:
+      en: "State Tech University"
+      es: "Universidad Tecnológica Estatal"
+    period:
+      en: "Sep 2025 – Present"
+      es: "Sep 2025 – Actualidad"
+    details:
+      en: "In progress · Focus on data modeling, databases, and software systems"
+      es: "En curso · Enfoque en modelado de datos, bases de datos y sistemas"
+  - id: "as_business_it"
+    degree:
+      en: "Associate Degree in Information Technology"
+      es: "Técnico Superior en Administración e Informática"
+    institution:
+      en: "Metro Community College"
+      es: "Instituto Tecnológico Metropolitano"
+    period:
+      en: "Sep 2023 – Aug 2025"
+      es: "Sep 2023 – Ago 2025"
+    details:
+      en: "Completed · GPA: 3.85/4.00 · Coursework in Database Systems, Spreadsheets & Business Analytics"
+      es: "Culminado · Promedio: 18,50/20 · Bases de Datos, Hojas de Cálculo y Sistemas Administrativos"
+  - id: "high_school"
+    degree:
+      en: "High School Diploma in Sciences"
+      es: "Bachiller en Ciencias"
+    institution:
+      en: "Oakridge Preparatory Academy"
+      es: "Unidad Educativa Ejemplo"
+    period:
+      en: "Graduated: 2023"
+      es: "Egreso: 2023"
+    details:
+      en: "Honors track"
+      es: "Promedio: 18,40/20"
+
+languages:
+  en:
+    - "Spanish (Native)"
+    - "English (B2 – Upper Intermediate)"
+  es:
+    - "Español (Nativo)"
+    - "Inglés (B2 – Intermedio Alto)"
+
+availability:
+  en: "Available daily for remote part-time and flexible schedules"
+  es: "Disponible todos los días en modalidad remota y horario flexible"
+
+competencies:
+  en: "Attention to detail, structured documentation, analytical thinking, and reliable asynchronous communication."
+  es: "Atención al detalle, documentación estructurada, pensamiento analítico y comunicación remota efectiva."

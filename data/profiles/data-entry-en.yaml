@@ -1,0 +1,32 @@
+id: "data-entry-en"
+lang: "en"
+output_name: "Alex_Rivera_Data_Entry_EN"
+name_variant: "short"
+title: "Remote Part-Time Data Entry & Data Operations Specialist"
+summary_key: "data_entry_en"
+skill_groups:
+  - "spreadsheets_data_ops"
+  - "databases_ops"
+  - "automation_data_entry"
+experience:
+  - id: "northstar_intern"
+    bullet_set: "data_entry_en"
+    max_bullets: 4
+project_ids:
+  - "ledgerflow_ops"
+  - "portfolio_content_system"
+education_ids:
+  - "bs_info_systems"
+  - "as_business_it"
+include_competencies: false
+section_headings:
+  summary: "Professional Summary"
+  skills: "Skills"
+  experience: "Professional Experience"
+  projects: "Projects"
+  education: "Education"
+  additional: "Languages & Availability"
+additional_labels:
+  languages: "Languages"
+  availability: "Availability"
+  competencies: "Core Strengths"

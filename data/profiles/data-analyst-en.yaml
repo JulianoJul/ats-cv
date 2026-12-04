@@ -1,0 +1,33 @@
+id: "data-analyst-en"
+lang: "en"
+output_name: "Alex_Rivera_Data_Analyst_EN"
+name_variant: "short"
+title: "Junior Data Analyst | Data & Automation"
+summary_key: "data_analyst_en"
+skill_groups:
+  - "analytics_visualization"
+  - "data_preparation"
+  - "databases_analytics"
+  - "automation_analytics"
+experience:
+  - id: "northstar_intern"
+    bullet_set: "data_analyst_en"
+    max_bullets: 4
+project_ids:
+  - "ledgerflow_analytics"
+  - "metricpulse_store"
+education_ids:
+  - "bs_info_systems"
+  - "as_business_it"
+include_competencies: false
+section_headings:
+  summary: "Professional Summary"
+  skills: "Skills"
+  experience: "Professional Experience"
+  projects: "Projects"
+  education: "Education"
+  additional: "Languages & Availability"
+additional_labels:
+  languages: "Languages"
+  availability: "Availability"
+  competencies: "Core Strengths"

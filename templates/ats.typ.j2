@@ -1,0 +1,153 @@
+#set document(
+  title: {{ (cv.personal.name ~ " - " ~ cv.personal.title) | typst_str }},
+  author: {{ cv.personal.name | typst_str }},
+)
+
+#set page(
+  paper: "us-letter",
+  margin: (top: 0.54in, bottom: 0.50in, left: 0.60in, right: 0.60in),
+)
+
+#set text(
+  font: "Liberation Sans",
+  size: 9.8pt,
+  fill: rgb("#1F2933"),
+  lang: {{ cv.lang | typst_str }},
+)
+
+#set par(
+  leading: 0.56em,
+  spacing: 0.60em,
+  justify: false,
+)
+
+#set list(
+  marker: [•],
+  indent: 0.10in,
+  body-indent: 0.11in,
+  spacing: 0.48em,
+)
+
+#let navy = rgb("#1E3A5F")
+#let muted = rgb("#4A5568")
+#let sep_color = rgb("#94A3B8")
+
+#let section_heading(title) = {
+  block(
+    width: 100%,
+    breakable: false,
+    sticky: true,
+    above: 11.5pt,
+    below: 6pt,
+    inset: (bottom: 3pt),
+    stroke: (bottom: 0.75pt + navy),
+  )[
+    #text(size: 10pt, weight: "bold", fill: navy, tracking: 0.04em)[#title]
+  ]
+}
+
+// Header
+#block(above: 0pt, below: 5pt)[
+  #text(
+    size: {% if cv.personal.name | length > 26 %}16pt{% else %}17pt{% endif %},
+    weight: "bold",
+    fill: navy,
+  )[#({{ cv.personal.name | typst_str }})]
+]
+
+#block(above: 0pt, below: 5pt)[
+  #text(size: 10.6pt, weight: "bold", fill: rgb("#1F2933"))[#({{ cv.personal.title | typst_str }})]
+]
+
+#block(above: 0pt, below: 4pt)[
+  #text(size: 8.9pt, fill: muted)[#({{ cv.personal.location | typst_str }})]
+  #text(size: 8.9pt, fill: sep_color)[ | ]
+  #text(size: 8.9pt, fill: muted)[#({{ cv.personal.phone | typst_str }})]
+  #text(size: 8.9pt, fill: sep_color)[ | ]
+  #link({{ ("mailto:" ~ cv.personal.email) | typst_str }})[#text(size: 8.9pt, fill: navy)[#({{ cv.personal.email | typst_str }})]]
+]
+
+{% if cv.personal.links %}
+#block(above: 0pt, below: 4pt)[
+{% for link in cv.personal.links %}
+  #link({{ link.url | typst_str }})[#text(size: 8.9pt, fill: navy)[#({{ link.display | typst_str }})]]{% if not loop.last %}
+  #text(size: 8.9pt, fill: sep_color)[ | ]{% endif %}
+{% endfor %}
+]
+{% endif %}
+
+// Summary
+#section_heading({{ cv.section_headings.summary.upper() | typst_str }})
+#block(above: 0pt, below: 2pt)[#({{ cv.summary | typst_str }})]
+
+// Skills
+#section_heading({{ cv.section_headings.skills.upper() | typst_str }})
+{% for group in cv.skills %}
+#block(above: 0pt, below: {% if loop.last %}2pt{% else %}4.8pt{% endif %})[
+  #text(weight: "bold")[#({{ (group.label ~ ":") | typst_str }})] #({{ group.items | join(", ") | typst_str }})
+]
+{% endfor %}
+
+// Professional Experience
+#section_heading({{ cv.section_headings.experience.upper() | typst_str }})
+{% for item in cv.experience %}
+#block(breakable: false, sticky: true, above: 0pt, below: 4pt)[
+  #text(weight: "bold")[#({{ item.role | typst_str }})]
+  #h(1fr)
+  #text(size: 9.1pt, weight: "bold", fill: muted)[#({{ (item.start ~ " – " ~ item.end) | typst_str }})]
+]
+#block(breakable: false, sticky: true, above: 0pt, below: 5.5pt)[
+  #text(weight: "bold", fill: muted)[#({{ item.company | typst_str }})]
+  #text(size: 9pt, fill: sep_color)[ | ]
+  #text(size: 9pt, fill: muted)[#({{ item.location | typst_str }})]
+]
+{% for bullet in item.bullets %}
+- #({{ bullet | typst_str }})
+{% endfor %}
+{% if not loop.last %}#v(6pt){% endif %}
+{% endfor %}
+
+{% if cv.projects %}
+// Projects
+#section_heading({{ cv.section_headings.projects.upper() | typst_str }})
+{% for proj in cv.projects %}
+#block(breakable: false, sticky: true, above: {% if loop.first %}0pt{% else %}8pt{% endif %}, below: 3.8pt)[
+  #text(weight: "bold")[#({{ proj.name | typst_str }})]
+]
+{% if proj.technologies %}
+#block(breakable: false, sticky: true, above: 0pt, below: 5pt)[
+  #text(size: 8.8pt, fill: muted)[#({{ proj.technologies | join(" · ") | typst_str }})]
+]
+{% endif %}
+{% for bullet in proj.bullets %}
+- #({{ bullet | typst_str }})
+{% endfor %}
+{% endfor %}
+{% endif %}
+
+// Education
+#section_heading({{ cv.section_headings.education.upper() | typst_str }})
+{% for edu in cv.education %}
+#block(breakable: false, sticky: true, above: {% if loop.first %}0pt{% else %}7pt{% endif %}, below: 3.8pt)[
+  #text(weight: "bold")[#({{ edu.degree | typst_str }})]
+  #h(1fr)
+  #text(size: 9pt, fill: muted)[#({{ edu.period | typst_str }})]
+]
+#block(above: 0pt, below: {% if loop.last %}2pt{% else %}0pt{% endif %})[
+  #text(size: 9pt, fill: muted)[#({{ (edu.institution ~ " | " ~ edu.details) | typst_str }})]
+]
+{% endfor %}
+
+// Languages, Availability & Competencies
+#section_heading({{ cv.section_headings.additional.upper() | typst_str }})
+#block(above: 0pt, below: 4.8pt)[
+  #text(weight: "bold")[#({{ (cv.additional_labels.languages ~ ":") | typst_str }})] #({{ cv.languages | join(" | ") | typst_str }})
+]
+#block(above: 0pt, below: {% if cv.competencies %}4.8pt{% else %}0pt{% endif %})[
+  #text(weight: "bold")[#({{ (cv.additional_labels.availability ~ ":") | typst_str }})] #({{ cv.availability | typst_str }})
+]
+{% if cv.competencies %}
+#block(above: 0pt, below: 0pt)[
+  #text(weight: "bold")[#({{ (cv.additional_labels.competencies ~ ":") | typst_str }})] #({{ cv.competencies | typst_str }})
+]
+{% endif %}
