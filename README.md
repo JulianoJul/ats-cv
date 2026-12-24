@@ -1,40 +1,75 @@
 # ats-cv
 
-Single-source, versionable ATS resume generator that compiles one canonical YAML file (`data/cv.yaml`) and targeted role profiles (`data/profiles/*.yaml`) into **1-page US Letter PDFs** (Jinja2 + Typst) and **single-column ATS DOCX files** (`python-docx`), backed by automated Poppler and OOXML integrity checks.
+[![CI](https://github.com/JulianoJul/ats-cv/actions/workflows/ci.yml/badge.svg)](https://github.com/JulianoJul/ats-cv/actions/workflows/ci.yml)
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![Typst + python-docx](https://img.shields.io/badge/Renderers-Typst%20%2B%20python--docx-0F766E)
+![Pydantic v2](https://img.shields.io/badge/Validation-Pydantic%20v2-E92063)
+[![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
+**Single-source, versionable ATS resume compiler that turns one canonical YAML file and role profile overlays into verified 1-page US Letter PDFs and single-column DOCX files.**
+
+`ats-cv` validates your career data once with Pydantic v2, builds native PDF (`Jinja2` + `Typst`) and DOCX (`python-docx`) outputs in parallel without lossy format conversion, and verifies every generated document against strict Poppler and OOXML ATS rules.
+
+[Portfolio](https://portfolio.julianocardona.workers.dev) · [DECISIONS.md](./DECISIONS.md) · [AGENTS.md](./AGENTS.md) · [LICENSE](./LICENSE)
+
+> [!NOTE]
+> All previews, terminal outputs, and tracked fixtures in this repository use 100% synthetic sample data (`Alex Rivera` in `data/cv.example.yaml` and `data/profiles.example/`). Personal `data/cv.yaml` and `data/profiles/` remain gitignored and strictly local.
+
+<p align="center">
+  <img src="docs/media/showcase-hero.png" alt="ats-cv generated 1-page ATS resumes across Applied AI, Software Engineering, and Data Analyst profiles" width="960">
+</p>
+
+## Automated ATS Verification & Sample Outputs
+
+Every build can be checked end-to-end with `uv run cv check --all`, running Poppler (`pdfinfo`, `pdffonts`, `pdftotext`) and OOXML structural assertions across all configured profiles:
+
+<p align="center">
+  <img src="docs/media/cli-validation.svg" alt="Real ats-cv CLI validation output passing Poppler and OOXML checks across all 4 synthetic profiles" width="820">
+</p>
+
+Full-page synthetic previews rendered directly from `data/cv.example.yaml` and `data/profiles.example/`:
+
+| Applied AI & Automation (`applied-ai-en`) | Software Engineer (`software-eng-en`) |
+| :---: | :---: |
+| ![Applied AI sample resume](docs/media/sample-applied-ai-en.png) | ![Software Engineer sample resume](docs/media/sample-software-eng-en.png) |
+
+| Data Analyst (`data-analyst-en`) | Data Entry (`data-entry-en`) |
+| :---: | :---: |
+| ![Data Analyst sample resume](docs/media/sample-data-analyst-en.png) | ![Data Entry sample resume](docs/media/sample-data-entry-en.png) |
 
 ## Architecture
 
-```text
-data/cv.yaml (or data/cv.example.yaml) + data/profiles/*.yaml (or data/profiles.example/*.yaml)
-                                     │
-                                     ▼
-                        Pydantic v2 Validation (ResolvedCV)
-                               ┌─────┴─────┐
-                               ▼           ▼
-                         Jinja2 → Typst   python-docx
-                               │           │
-                               ▼           ▼
-                          dist/*.pdf   dist/*.docx
-                               │           │
-                         Poppler checks   OOXML checks
-                               └─────┬─────┘
-                                     ▼
-                             uv run cv check --all
+```mermaid
+flowchart LR
+  Inputs["YAML Inputs: data/cv.yaml (or cv.example.yaml) + profiles/*.yaml (or profiles.example/*.yaml)"]
+  Model["Pydantic v2 Validation (ResolvedCV)"]
+  Typst["Jinja2 -> Typst Renderer"]
+  Docx["python-docx Renderer"]
+  PdfOut["dist/*.pdf (1-page US Letter)"]
+  DocxOut["dist/*.docx (single-column OOXML)"]
+  Poppler["Poppler Checks (pdfinfo, pdffonts, pdftotext)"]
+  Ooxml["OOXML Checks (1-column, 0 tables/images/textboxes)"]
+  Gate["uv run cv check --all"]
+
+  Inputs --> Model
+  Model --> Typst
+  Model --> Docx
+  Typst --> PdfOut
+  Docx --> DocxOut
+  PdfOut --> Poppler
+  DocxOut --> Ooxml
+  Poppler --> Gate
+  Ooxml --> Gate
 ```
 
-- **Single source of truth**: maintain personal details, experience bullets, projects, skills, and education once in YAML, and tailor multiple role variants via lightweight profile overlays.
-- **Dual native renderers**: PDF and DOCX are built independently from the same validated `ResolvedCV` model rather than lossy cross-format conversion.
-- **Clean personal vs. sample separation**: `data/cv.example.yaml` and `data/profiles.example/` are tracked synthetic fixtures; `data/cv.yaml` and `data/profiles/` are gitignored so personal data stays strictly local.
-- **Zero TeX install required**: uses the Python `typst` wheel with system `Liberation Sans` (and optional headless LibreOffice fallback).
-- **Automated ATS validation**: enforces 1-page US Letter dimensions (`612 x 792 pts` / `8.5 x 11 in`), single-column layout, zero tables/images/textboxes in DOCX, embedded PDF fonts, clean Unicode `•` bullets (no Symbol/PUA garbage glyphs), clickable visible hyperlinks, and strict linear reading order.
+## Highlights
 
-## Sample Visual Previews
-
-Rendered directly from the tracked synthetic `data/cv.example.yaml` and `data/profiles.example/` fixtures:
-
-| Applied AI & Automation (`applied-ai-en`) | Data Analyst (`data-analyst-en`) | Software Engineer (`software-eng-en`) |
-| :---: | :---: | :---: |
-| ![Applied AI sample resume](docs/media/sample-applied-ai-en.png) | ![Data Analyst sample resume](docs/media/sample-data-analyst-en.png) | ![Software Engineer sample resume](docs/media/sample-software-eng-en.png) |
+- **Single Source of Truth**: Maintain contact info, experience bullets, projects, skills, and education once in YAML and derive role-specific resumes via lightweight profile overlays.
+- **Dual Native Renderers**: Generate PDF via Jinja2 + Typst and DOCX via `python-docx` from the same validated `ResolvedCV` model instead of lossy cross-format conversion.
+- **Strict ATS Validation**: Enforces 1-page US Letter dimensions (`612 x 792 pts` / `8.5 x 11 in`), single-column layout, zero tables/images/textboxes in DOCX, embedded PDF fonts, clean Unicode `•` bullets (no Symbol/PUA glyphs), clickable visible hyperlinks, and linear reading order.
+- **Clean Personal vs. Sample Separation**: Public synthetic fixtures live in `data/cv.example.yaml` and `data/profiles.example/`; personal `data/cv.yaml` and `data/profiles/` are gitignored and never leaked.
+- **Zero TeX Install**: Compiles PDFs deterministically using the Python `typst` wheel and system `Liberation Sans` (with optional headless LibreOffice fallback).
+- **Tokenize-Based Dual Comment Mode**: Includes `scripts/comment_mode.py` built on Python's stdlib `tokenize` module for byte-for-byte lossless human/stripped comment switching verified in CI.
 
 ## Sample Profiles
 
@@ -45,9 +80,11 @@ Rendered directly from the tracked synthetic `data/cv.example.yaml` and `data/pr
 | `applied-ai-en` | Applied AI & Workflow Automation | `dist/Alex_Rivera_Applied_AI_EN.{pdf,docx}` |
 | `software-eng-en` | Software Engineering (Go/Python/TS) | `dist/Alex_Rivera_Software_Engineer_EN.{pdf,docx}` |
 
-## Prerequisites
+## Quick Start
 
-- [uv](https://docs.astral.sh/uv/) (manages Python `>= 3.11` and dependencies)
+### Prerequisites
+
+- [uv](https://docs.astral.sh/uv/) (manages Python `>= 3.11` and project dependencies)
 - **Poppler CLI tools** (`pdftotext`, `pdfinfo`, `pdffonts`) for PDF ATS validation
 - **Liberation Sans** font family for deterministic PDF typography
 
@@ -59,33 +96,31 @@ sudo apt-get update && sudo apt-get install -y poppler-utils fonts-liberation
 sudo pacman -S poppler ttf-liberation
 ```
 
-## Quick Start
+### Install
 
-1. **Install dependencies**
+```bash
+uv sync
+```
 
-   ```bash
-   uv sync
-   ```
+### Try the Synthetic Sample
 
-2. **Try it immediately with the included synthetic sample**
+When `data/cv.yaml` is absent, the CLI automatically falls back to `data/cv.example.yaml` and `data/profiles.example/` (or pass `--data data/cv.example.yaml` explicitly):
 
-   When `data/cv.yaml` is absent, the CLI automatically falls back to `data/cv.example.yaml` and `data/profiles.example/` (or pass `--data data/cv.example.yaml` explicitly):
+```bash
+uv run cv build --all --data data/cv.example.yaml
+uv run cv check --all --data data/cv.example.yaml
+```
 
-   ```bash
-   uv run cv build --all --data data/cv.example.yaml
-   uv run cv check --all --data data/cv.example.yaml
-   ```
+### Personalize
 
-3. **Personalize with your own CV data**
+Both `data/cv.yaml` and `data/profiles/` are gitignored so personal details stay local:
 
-   Both `data/cv.yaml` and `data/profiles/` are gitignored so personal details stay local:
-
-   ```bash
-   cp data/cv.example.yaml data/cv.yaml
-   cp -r data/profiles.example data/profiles
-   # Edit data/cv.yaml and tailor data/profiles/*.yaml (including output_name)
-   uv run cv build --all && uv run cv check --all
-   ```
+```bash
+cp data/cv.example.yaml data/cv.yaml
+cp -r data/profiles.example data/profiles
+# Edit data/cv.yaml and tailor data/profiles/*.yaml (including output_name)
+uv run cv build --all && uv run cv check --all
+```
 
 ## CLI Commands
 
@@ -113,7 +148,7 @@ uv run cv extract data-analyst-en --layout --data data/cv.example.yaml
 uv run cv clean
 ```
 
-## Development, Comment Mode & CI
+## Development, Comment Mode & Verification
 
 ```bash
 # Lint & strict typechecking
@@ -131,4 +166,6 @@ uv run pytest
 uv run cv build --all --data data/cv.example.yaml && uv run cv check --all --data data/cv.example.yaml
 ```
 
-See [DECISIONS.md](DECISIONS.md) for architecture decision records and [LICENSE](LICENSE) for MIT licensing.
+## License
+
+MIT License. Copyright (c) 2026 Juliano Cardona. See [LICENSE](./LICENSE) for details.
