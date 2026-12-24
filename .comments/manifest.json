@@ -1,0 +1,201 @@
+{
+  "mode": "human",
+  "files": {
+    "src/ats_cv/compile_pdf.py": {
+      "human_sha256": "efe77ad0cabcab146009b1890ccbd0a08959fccd952801682a6dcb5809800c0c",
+      "stripped_sha256": "479b9e1cf2d01bf01d73c2719dc2bcb182307ea66d457f9a0a3dfa014cc4574c",
+      "comments": [
+        {
+          "kind": "inline",
+          "line": 25,
+          "text": "  # Imported lazily so LibreOffice fallback remains cleanly decoupled."
+        }
+      ]
+    },
+    "src/ats_cv/render_docx.py": {
+      "human_sha256": "f35ed2a8e675b5b5f90ceef1b3a12a6ef6f3b37fd557d328be34c8e0c004bc0e",
+      "stripped_sha256": "0198d8b49b0fef8f0038290da985320fdead2ea06b4fe39ccf36766229df5156",
+      "comments": [
+        {
+          "kind": "standalone",
+          "line": 36,
+          "text": "    # Word requires ascii, hAnsi, and cs font attributes to avoid falling back to Calibri.\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 204,
+          "text": "    # Name\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 211,
+          "text": "    # Target Job Title\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 216,
+          "text": "    # Contact line 1: Location | Phone | Email\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 225,
+          "text": "    # Contact line 2: LinkedIn | GitHub | Portfolio\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 234,
+          "text": "    # Professional Summary\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 240,
+          "text": "    # Skills\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 248,
+          "text": "    # Professional Experience\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 271,
+          "text": "    # Projects\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 295,
+          "text": "    # Education\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 318,
+          "text": "    # Languages & Availability (and optional Competencies)\n"
+        }
+      ]
+    },
+    "src/ats_cv/validate_docx.py": {
+      "human_sha256": "e96776099a66c344d47bbde1e7b14ffe094e7a04ec7f9afb5daf7fb7a0ac5520",
+      "stripped_sha256": "9111c01c6c0a903d1a65eb6a2efe1801853a26e61fe4220232d811909ebc59d8",
+      "comments": [
+        {
+          "kind": "inline",
+          "line": 76,
+          "text": "  # mailto + web links"
+        }
+      ]
+    },
+    "src/ats_cv/validate_pdf.py": {
+      "human_sha256": "efe0af810b292be53a77da250dc5dce18471cd4b2dc04f0a5eaa17434384d7b7",
+      "stripped_sha256": "a395a378a7870db07dc4e07c3a6c21f83b23bb47bc186f690111001e849b8354",
+      "comments": [
+        {
+          "kind": "standalone",
+          "line": 66,
+          "text": "        # Columns: name | type | encoding | emb | sub | uni | object ID\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 94,
+          "text": "    # pdfinfo checks: 1 page & US Letter (612 x 792 pts)\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 108,
+          "text": "    # pdffonts checks: all fonts embedded\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 113,
+          "text": "    # pdftotext extraction\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 122,
+          "text": "    # Clean Unicode bullets, zero Symbol/PUA garbage glyphs\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 131,
+          "text": "    # Contact & key metadata presence\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 171,
+          "text": "    # Section headings presence and strict linear reading order\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 190,
+          "text": "    # Experience, projects, education content integrity\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 238,
+          "text": "    # Ensure EN profiles omit secondary/high school entries\n"
+        }
+      ]
+    },
+    "tests/test_comment_mode.py": {
+      "human_sha256": "2a1ef1777e0a4b3169b0052cb47854394ec3c736f52c0463a487d2ff1d889242",
+      "stripped_sha256": "eb22720f939156085a8104ed91e16d96b12d4d724fa95737c7550055e814b08f",
+      "comments": [
+        {
+          "kind": "standalone",
+          "line": 48,
+          "text": "    # Narrative comments are removed.\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 52,
+          "text": "    # Shebang, license, directives, SAFETY/INVARIANT, and strings with # survive.\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 66,
+          "text": "    # Round-trip is 100% byte-for-byte lossless.\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 83,
+          "text": "    # Running strip a second time is idempotent.\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 87,
+          "text": "    # Check fails while in stripped mode.\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 90,
+          "text": "    # Restore brings back exact original source and is idempotent.\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 96,
+          "text": "    # Check passes in human mode.\n"
+        }
+      ]
+    },
+    "tests/test_models.py": {
+      "human_sha256": "be157bce6d08b2b6ebfb7230ef8ff0335a34ff65a61761c5844093af8413d35f",
+      "stripped_sha256": "52c3c8c35b4f71eec86c9721341b48b8f2fe7191973a46b646b239b63a228ed8",
+      "comments": [
+        {
+          "kind": "standalone",
+          "line": 60,
+          "text": "    # Falls back to profiles.example when personal data/profiles/ does not exist yet.\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 68,
+          "text": "    # Explicit --data data/cv.example.yaml pairs with data/profiles.example/.\n"
+        },
+        {
+          "kind": "standalone",
+          "line": 73,
+          "text": "    # Explicit --profiles override always wins.\n"
+        }
+      ]
+    }
+  }
+}
