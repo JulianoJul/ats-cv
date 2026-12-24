@@ -34,7 +34,7 @@ def _select_profiles(
 ) -> list[str]:
     available = list_profile_ids(paths)
     if not available:
-        console.print("[red]No profiles found in data/profiles/.[/red]")
+        console.print(f"[red]No profiles found in {paths.profiles_dir}.[/red]")
         raise typer.Exit(code=1)
 
     if all_profiles or profile is None:
@@ -82,16 +82,38 @@ def _print_report(report: ValidationReport) -> None:
 
 
 def _notice_if_example(paths: ProjectPaths) -> None:
-    if paths.using_example_cv:
+    if paths.is_example_mode:
         console.print(
-            "[dim]Using data/cv.example.yaml (copy it to data/cv.yaml to personalize).[/dim]"
+            "[dim]Using synthetic sample data/cv.example.yaml and data/profiles.example/ "
+            "(copy them to data/cv.yaml and data/profiles/ to personalize).[/dim]"
         )
 
 
 @app.command("list-profiles")
-def list_profiles_cmd() -> None:
+def list_profiles_cmd(
+    data: Annotated[
+        Path | None,
+        typer.Option(
+            "--data",
+            "-d",
+            help="Path to master CV YAML (defaults to data/cv.yaml, else data/cv.example.yaml).",
+        ),
+    ] = None,
+    profiles: Annotated[
+        Path | None,
+        typer.Option(
+            "--profiles",
+            "-p",
+            help=(
+                "Path to profiles directory "
+                "(defaults to data/profiles/, else data/profiles.example/)."
+            ),
+        ),
+    ] = None,
+) -> None:
     """List configured CV profiles and their output filenames."""
-    paths = ProjectPaths.from_root()
+    paths = ProjectPaths.from_root(master_cv_override=data, profiles_dir_override=profiles)
+    _notice_if_example(paths)
     ids = list_profile_ids(paths)
     table = Table(title="Configured CV Profiles")
     table.add_column("Profile ID", style="cyan", no_wrap=True)
@@ -124,6 +146,17 @@ def build_cmd(
             help="Path to master CV YAML (defaults to data/cv.yaml, else data/cv.example.yaml).",
         ),
     ] = None,
+    profiles: Annotated[
+        Path | None,
+        typer.Option(
+            "--profiles",
+            "-p",
+            help=(
+                "Path to profiles directory "
+                "(defaults to data/profiles/, else data/profiles.example/)."
+            ),
+        ),
+    ] = None,
     pdf_only: Annotated[
         bool,
         typer.Option("--pdf-only", help="Generate PDF only."),
@@ -138,7 +171,7 @@ def build_cmd(
         console.print("[red]Cannot combine --pdf-only and --docx-only.[/red]")
         raise typer.Exit(code=1)
 
-    paths = ProjectPaths.from_root(master_cv_override=data)
+    paths = ProjectPaths.from_root(master_cv_override=data, profiles_dir_override=profiles)
     _notice_if_example(paths)
     selected = _select_profiles(profile, all_profiles, paths)
 
@@ -171,9 +204,20 @@ def check_cmd(
             help="Path to master CV YAML (defaults to data/cv.yaml, else data/cv.example.yaml).",
         ),
     ] = None,
+    profiles: Annotated[
+        Path | None,
+        typer.Option(
+            "--profiles",
+            "-p",
+            help=(
+                "Path to profiles directory "
+                "(defaults to data/profiles/, else data/profiles.example/)."
+            ),
+        ),
+    ] = None,
 ) -> None:
     """Run YAML/Pydantic, DOCX, and PDF ATS integrity checks."""
-    paths = ProjectPaths.from_root(master_cv_override=data)
+    paths = ProjectPaths.from_root(master_cv_override=data, profiles_dir_override=profiles)
     _notice_if_example(paths)
     selected = _select_profiles(profile, all_profiles, paths)
 
@@ -211,9 +255,28 @@ def extract_cmd(
         bool,
         typer.Option("--layout", "-l", help="Preserve physical layout (pdftotext -layout)."),
     ] = False,
+    data: Annotated[
+        Path | None,
+        typer.Option(
+            "--data",
+            "-d",
+            help="Path to master CV YAML (defaults to data/cv.yaml, else data/cv.example.yaml).",
+        ),
+    ] = None,
+    profiles: Annotated[
+        Path | None,
+        typer.Option(
+            "--profiles",
+            "-p",
+            help=(
+                "Path to profiles directory "
+                "(defaults to data/profiles/, else data/profiles.example/)."
+            ),
+        ),
+    ] = None,
 ) -> None:
     """Extract and print plain text from a generated PDF via pdftotext."""
-    paths = ProjectPaths.from_root()
+    paths = ProjectPaths.from_root(master_cv_override=data, profiles_dir_override=profiles)
     selected = _select_profiles(profile, False, paths)[0]
     cfg = load_profile(selected, paths)
     pdf_path = paths.dist_dir / f"{cfg.output_name}.pdf"

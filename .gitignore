@@ -1,5 +1,6 @@
-# Personal CV data (keep local; track data/cv.example.yaml instead)
+# Personal CV data (keep local; track data/cv.example.yaml and data/profiles.example/ instead)
 data/cv.yaml
+data/profiles/
 
 # Generated outputs
 build/

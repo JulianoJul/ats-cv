@@ -17,19 +17,25 @@ class ProjectPaths:
 
     root: Path
     master_cv_override: Path | None = None
+    profiles_dir_override: Path | None = None
 
     @classmethod
     def from_root(
         cls,
         root: Path | None = None,
         master_cv_override: Path | None = None,
+        profiles_dir_override: Path | None = None,
     ) -> ProjectPaths:
         resolved_override = (
             master_cv_override.resolve() if master_cv_override is not None else None
         )
+        resolved_profiles_override = (
+            profiles_dir_override.resolve() if profiles_dir_override is not None else None
+        )
         return cls(
             root=(root or default_project_root()).resolve(),
             master_cv_override=resolved_override,
+            profiles_dir_override=resolved_profiles_override,
         )
 
     @property
@@ -45,6 +51,10 @@ class ProjectPaths:
     @property
     def example_cv(self) -> Path:
         return self.data_dir / "cv.example.yaml"
+
+    @property
+    def example_profiles_dir(self) -> Path:
+        return self.data_dir / "profiles.example"
 
     def resolve_master_cv(self) -> Path:
         """Return explicit override, personal data/cv.yaml, or synthetic data/cv.example.yaml."""
@@ -67,8 +77,30 @@ class ProjectPaths:
         )
 
     @property
+    def is_example_mode(self) -> bool:
+        """True when using the synthetic example CV either by fallback or explicit --data."""
+        if self.using_example_cv:
+            return True
+        return (
+            self.master_cv_override is not None
+            and self.master_cv_override.resolve() == self.example_cv.resolve()
+        )
+
+    def resolve_profiles_dir(self) -> Path:
+        """Resolve profile directory with explicit override, example mode, and local fallback."""
+        if self.profiles_dir_override is not None:
+            return self.profiles_dir_override
+        # INVARIANT: Example CV runs must pair with synthetic profiles, never local personal ones.
+        if self.is_example_mode:
+            return self.example_profiles_dir
+        personal_profiles = self.data_dir / "profiles"
+        if personal_profiles.exists() and any(personal_profiles.glob("*.yaml")):
+            return personal_profiles
+        return self.example_profiles_dir
+
+    @property
     def profiles_dir(self) -> Path:
-        return self.data_dir / "profiles"
+        return self.resolve_profiles_dir()
 
     @property
     def templates_dir(self) -> Path:
