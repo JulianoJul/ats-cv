@@ -1,0 +1,32 @@
+id: "applied-ai-en"
+lang: "en"
+output_name: "Alex_Rivera_Applied_AI_EN"
+name_variant: "short"
+title: "Junior Applied AI & Automation Engineer | Python, FastAPI & MCP"
+summary_key: "applied_ai_en"
+skill_groups:
+  - "ai_automation"
+  - "backend_apis"
+  - "devtools_testing"
+experience:
+  - id: "northstar_intern"
+    bullet_set: "applied_ai_en"
+    max_bullets: 4
+project_ids:
+  - "mcp_workflow_kit"
+  - "portfolio_content_system"
+education_ids:
+  - "bs_info_systems"
+  - "as_business_it"
+include_competencies: false
+section_headings:
+  summary: "Professional Summary"
+  skills: "Skills"
+  experience: "Professional Experience"
+  projects: "Projects"
+  education: "Education"
+  additional: "Languages & Availability"
+additional_labels:
+  languages: "Languages"
+  availability: "Availability"
+  competencies: "Core Strengths"

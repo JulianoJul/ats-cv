@@ -30,10 +30,16 @@ jobs:
       - name: Lint with Ruff
         run: uv run ruff check .
 
+      - name: Typecheck with mypy
+        run: uv run mypy src tests scripts
+
+      - name: Verify comment mode integrity
+        run: uv run python scripts/comment_mode.py check
+
       - name: Run tests
         run: uv run pytest
 
       - name: Smoke test CLI with synthetic sample
         run: |
-          uv run cv build --all
-          uv run cv check --all
+          uv run cv build --all --data data/cv.example.yaml
+          uv run cv check --all --data data/cv.example.yaml

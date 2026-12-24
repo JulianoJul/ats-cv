@@ -1,0 +1,32 @@
+id: "software-eng-en"
+lang: "en"
+output_name: "Alex_Rivera_Software_Engineer_EN"
+name_variant: "short"
+title: "Junior Software Engineer | Go, Python & TypeScript"
+summary_key: "software_eng_en"
+skill_groups:
+  - "languages_core"
+  - "systems_web"
+  - "devtools_testing"
+experience:
+  - id: "northstar_intern"
+    bullet_set: "software_eng_en"
+    max_bullets: 4
+project_ids:
+  - "go_ledger_engine"
+  - "canvas_geo_studio"
+education_ids:
+  - "bs_info_systems"
+  - "as_business_it"
+include_competencies: false
+section_headings:
+  summary: "Professional Summary"
+  skills: "Skills"
+  experience: "Professional Experience"
+  projects: "Projects"
+  education: "Education"
+  additional: "Languages & Availability"
+additional_labels:
+  languages: "Languages"
+  availability: "Availability"
+  competencies: "Core Strengths"

@@ -29,6 +29,15 @@ summaries:
     experiencia práctica en estructuración de bases de datos, limpieza automatizada de hojas de
     cálculo y visualización de métricas. Dominio de Python, SQL/SQLite, Excel, Google Sheets y
     Power BI orientado a calidad de datos y automatización de reportes.
+  applied_ai_en: >-
+    Information Systems student focused on applied AI workflows, typed Python backends, and
+    deterministic automation pipelines. Experienced building FastAPI services, Pydantic v2 data
+    contracts, MCP tool servers, and reproducible evaluation suites that keep automated outputs
+    accurate and auditable.
+  software_eng_en: >-
+    Information Systems student and Associate Degree graduate with hands-on experience building
+    desktop applications, backend APIs, and interactive web tools in Go, Python, and TypeScript.
+    Focused on clean relational modeling, strict type safety, and automated end-to-end testing.
 
 skill_groups:
   spreadsheets_data_ops:
@@ -158,6 +167,99 @@ skill_groups:
         - "Git"
         - "Docker"
         - "Playwright"
+  ai_automation:
+    label:
+      en: "AI & Workflow Automation"
+      es: "IA y Automatización de Flujos"
+    items:
+      en:
+        - "Python"
+        - "FastAPI"
+        - "Pydantic v2"
+        - "MCP Servers"
+        - "Tool-Calling Workflows"
+        - "Deterministic Evals"
+      es:
+        - "Python"
+        - "FastAPI"
+        - "Pydantic v2"
+        - "Servidores MCP"
+        - "Flujos con Herramientas"
+        - "Evaluaciones Deterministas"
+  backend_apis:
+    label:
+      en: "Backend & Data Pipelines"
+      es: "Backend y Pipelines de Datos"
+    items:
+      en:
+        - "REST APIs"
+        - "SQL / SQLite"
+        - "YAML / JSON Schema"
+        - "ETL Normalization"
+        - "Structured Extraction"
+      es:
+        - "APIs REST"
+        - "SQL / SQLite"
+        - "YAML / JSON Schema"
+        - "Normalización ETL"
+        - "Extracción Estructurada"
+  devtools_testing:
+    label:
+      en: "Engineering & Quality"
+      es: "Ingeniería y Calidad"
+    items:
+      en:
+        - "pytest"
+        - "mypy"
+        - "Playwright"
+        - "Docker"
+        - "Git"
+        - "GitHub Actions"
+        - "Linux"
+      es:
+        - "pytest"
+        - "mypy"
+        - "Playwright"
+        - "Docker"
+        - "Git"
+        - "GitHub Actions"
+        - "Linux"
+  languages_core:
+    label:
+      en: "Languages"
+      es: "Lenguajes"
+    items:
+      en:
+        - "Go"
+        - "Python"
+        - "TypeScript"
+        - "SQL"
+        - "Bash"
+      es:
+        - "Go"
+        - "Python"
+        - "TypeScript"
+        - "SQL"
+        - "Bash"
+  systems_web:
+    label:
+      en: "Backend, Desktop & Web"
+      es: "Backend, Escritorio y Web"
+    items:
+      en:
+        - "FastAPI"
+        - "SQLite"
+        - "REST APIs"
+        - "HTML5 Canvas"
+        - "React"
+        - "Schema Validation"
+      es:
+        - "FastAPI"
+        - "SQLite"
+        - "APIs REST"
+        - "HTML5 Canvas"
+        - "React"
+        - "Validación de Esquemas"
 
 experience:
   - id: "northstar_intern"
@@ -214,6 +316,32 @@ experience:
         - >-
           Integró respaldos automatizados, historial de auditoría y pruebas funcionales con
           Playwright para asegurar consistencia e integridad de datos.
+      applied_ai_en:
+        - >-
+          Built typed Python and FastAPI automation services with Pydantic v2 validation to ingest,
+          classify, and normalize unstructured operational spreadsheets into SQLite.
+        - >-
+          Exposed read-only internal query and validation utilities through an MCP tool server so
+          workflow agents could inspect records with strict schema guardrails.
+        - >-
+          Created deterministic golden-dataset evaluation suites in pytest to catch extraction drift,
+          malformed fields, and schema regressions before deployment.
+        - >-
+          Automated end-to-end verification with Playwright and Dockerized local fixtures to keep
+          recurring data pipelines reliable across schema updates.
+      software_eng_en:
+        - >-
+          Engineered LedgerFlow, a modular 6-domain desktop and backend record application in Go,
+          Python, and SQLite replacing fragile manual spreadsheet workflows.
+        - >-
+          Designed indexed relational tables, transactional audit trails, and paginated search APIs
+          supporting fast multi-criteria filtering and CSV/XLSX export.
+        - >-
+          Built typed ingestion pipelines and schema checks to normalize legacy workbooks with
+          deterministic error reporting and automated backups.
+        - >-
+          Implemented end-to-end Playwright test suites and reproducible Docker setups to prevent
+          UI and data-layer regressions across releases.
 
 projects:
   - id: "ledgerflow_ops"
@@ -307,6 +435,75 @@ projects:
         - >-
           Automatizó extracción y formateo periódico de datos mediante Python, Bash y APIs REST
           para reducir trabajo manual de reporte.
+
+  - id: "mcp_workflow_kit"
+    name:
+      en: "PromptGate — MCP Tool Server & Deterministic Eval Harness"
+      es: "PromptGate — Servidor MCP y Arnés de Evaluación Determinista"
+    technologies:
+      en: ["Python", "FastAPI", "Pydantic", "MCP", "pytest"]
+      es: ["Python", "FastAPI", "Pydantic", "MCP", "pytest"]
+    bullets:
+      en:
+        - >-
+          Implemented a typed MCP server and FastAPI bridge exposing validated document-lookup and
+          record-checking tools with structured JSON responses.
+        - >-
+          Built a repeatable pytest evaluation harness measuring schema compliance and extraction
+          accuracy across versioned synthetic fixtures on every pull request.
+      es:
+        - >-
+          Implementó un servidor MCP tipado y puente FastAPI exponiendo herramientas validadas de
+          consulta documental con respuestas JSON estructuradas.
+        - >-
+          Construyó un arnés de evaluación en pytest midiendo cumplimiento de esquemas y precisión
+          de extracción sobre casos sintéticos versionados.
+
+  - id: "go_ledger_engine"
+    name:
+      en: "LedgerFlow — Modular Desktop & Backend Record System"
+      es: "LedgerFlow — Sistema Modular de Escritorio y Backend"
+    technologies:
+      en: ["Go", "Python", "SQLite", "Docker", "Playwright"]
+      es: ["Go", "Python", "SQLite", "Docker", "Playwright"]
+    bullets:
+      en:
+        - >-
+          Architected a single-binary Go service and Python ETL layer over SQLite with versioned
+          migrations, audit trails, and deterministic backup routines.
+        - >-
+          Verified critical search, edit, and export paths with automated Playwright tests inside
+          reproducible Docker containers.
+      es:
+        - >-
+          Diseñó un servicio Go de binario único y capa ETL en Python sobre SQLite con migraciones
+          versionadas, auditoría y respaldos deterministas.
+        - >-
+          Verificó rutas críticas de búsqueda, edición y exportación con pruebas automatizadas de
+          Playwright en contenedores Docker reproducibles.
+
+  - id: "canvas_geo_studio"
+    name:
+      en: "GeoSketch — Interactive Web Geometry & Canvas Workbench"
+      es: "GeoSketch — Taller Interactivo de Geometría en Canvas Web"
+    technologies:
+      en: ["TypeScript", "HTML5 Canvas", "React", "Playwright"]
+      es: ["TypeScript", "HTML5 Canvas", "React", "Playwright"]
+    bullets:
+      en:
+        - >-
+          Built an interactive TypeScript and HTML5 Canvas workspace for snapping, transforming,
+          and measuring 2D geometric shapes with undo/redo state history.
+        - >-
+          Implemented deterministic viewport hit-testing and JSON scene export backed by unit and
+          browser regression tests.
+      es:
+        - >-
+          Construyó un espacio interactivo en TypeScript y HTML5 Canvas para ajustar, transformar y
+          medir figuras geométricas 2D con historial de deshacer/rehacer.
+        - >-
+          Implementó detección determinista de colisiones en lienzo y exportación de escenas JSON
+          respaldada por pruebas unitarias y de navegador.
 
 education:
   - id: "bs_info_systems"

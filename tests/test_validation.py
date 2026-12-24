@@ -16,11 +16,22 @@ runner = CliRunner()
 
 
 def test_cli_list_profiles() -> None:
-    result = runner.invoke(app, ["list-profiles"])
-    assert result.exit_code == 0
+    paths = ProjectPaths.from_root()
+    result = runner.invoke(
+        app,
+        [
+            "list-profiles",
+            "--data",
+            str(paths.example_cv),
+            "--profiles",
+            str(paths.example_profiles_dir),
+        ],
+    )
+    assert result.exit_code == 0, result.stdout
     assert "data-entry-en" in result.stdout
     assert "data-analyst-en" in result.stdout
-    assert "analista-datos-es" in result.stdout
+    assert "applied-ai-en" in result.stdout
+    assert "software-eng-en" in result.stdout
 
 
 def test_cli_build_check_and_extract_all() -> None:
@@ -33,7 +44,8 @@ def test_cli_build_check_and_extract_all() -> None:
     expected_stems = [
         "Alex_Rivera_Data_Entry_EN",
         "Alex_Rivera_Data_Analyst_EN",
-        "Alex_Rivera_Analista_Datos_ES",
+        "Alex_Rivera_Applied_AI_EN",
+        "Alex_Rivera_Software_Engineer_EN",
     ]
     for stem in expected_stems:
         assert (paths.dist_dir / f"{stem}.pdf").exists()
@@ -43,7 +55,7 @@ def test_cli_build_check_and_extract_all() -> None:
     assert check_res.exit_code == 0, check_res.stdout
     assert "PASS" in check_res.stdout
 
-    extract_res = runner.invoke(app, ["extract", "data-entry-en"])
+    extract_res = runner.invoke(app, ["extract", "data-entry-en", "--data", example_arg])
     assert extract_res.exit_code == 0, extract_res.stdout
     assert "Alex Rivera" in extract_res.stdout
     assert "alexrivera.example.dev" in extract_res.stdout
@@ -51,15 +63,22 @@ def test_cli_build_check_and_extract_all() -> None:
     for bad in FORBIDDEN_PUA_BULLETS:
         assert bad not in extract_res.stdout
 
-    layout_res = runner.invoke(app, ["extract", "data-analyst-en", "--layout"])
+    layout_res = runner.invoke(
+        app,
+        ["extract", "data-analyst-en", "--layout", "--data", example_arg],
+    )
     assert layout_res.exit_code == 0, layout_res.stdout
     assert "Northstar Logistics Co." in layout_res.stdout
 
-    es_extract = runner.invoke(app, ["extract", "analista-datos-es"])
-    assert es_extract.exit_code == 0, es_extract.stdout
-    es_text = es_extract.stdout
-    assert es_text.find("FORMACIÓN ACADÉMICA") < es_text.find("Egreso: 2023")
-    assert es_text.find("Egreso: 2023") < es_text.find("COMPETENCIAS, IDIOMAS Y DISPONIBILIDAD")
+    ai_res = runner.invoke(app, ["extract", "applied-ai-en", "--data", example_arg])
+    assert ai_res.exit_code == 0, ai_res.stdout
+    assert "PromptGate" in ai_res.stdout
+    assert "FastAPI" in ai_res.stdout
+
+    swe_res = runner.invoke(app, ["extract", "software-eng-en", "--data", example_arg])
+    assert swe_res.exit_code == 0, swe_res.stdout
+    assert "GeoSketch" in swe_res.stdout
+    assert "TypeScript" in swe_res.stdout
 
 
 def test_validate_pdf_reports_missing_file(tmp_path: Path) -> None:
