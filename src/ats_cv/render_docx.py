@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 from docx import Document
+from docx.document import Document as DocxDocument
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml import OxmlElement
@@ -30,7 +32,8 @@ CONTENT_WIDTH_IN = PAGE_WIDTH_IN - MARGIN_LEFT_IN - MARGIN_RIGHT_IN
 BODY_PT = 9.15
 
 
-def _set_run_font_family(run_element, font_name: str = FONT_NAME) -> None:
+def _set_run_font_family(run_element: Any, font_name: str = FONT_NAME) -> None:
+    # Word requires ascii, hAnsi, and cs font attributes to avoid falling back to Calibri.
     r_pr = run_element.find(qn("w:rPr"))
     if r_pr is None:
         r_pr = OxmlElement("w:rPr")
@@ -45,7 +48,7 @@ def _set_run_font_family(run_element, font_name: str = FONT_NAME) -> None:
 
 
 def _configure_style(
-    doc: Document,
+    doc: DocxDocument,
     style_name: str,
     size_pt: float,
     color: RGBColor = INK_RGB,
@@ -65,12 +68,12 @@ def _configure_style(
 
 
 def _add_styled_run(
-    paragraph,
+    paragraph: Any,
     text: str,
     size_pt: float = BODY_PT,
     bold: bool = False,
     color: RGBColor = INK_RGB,
-):
+) -> Any:
     run = paragraph.add_run(text)
     run.font.name = FONT_NAME
     run.font.size = Pt(size_pt)
@@ -81,7 +84,7 @@ def _add_styled_run(
 
 
 def _add_hyperlink(
-    paragraph,
+    paragraph: Any,
     text: str,
     url: str,
     size_pt: float = 8.9,
@@ -121,7 +124,7 @@ def _add_hyperlink(
     paragraph._p.append(hyperlink)
 
 
-def _add_bottom_border(paragraph, color_hex: str = NAVY_HEX, size: str = "6") -> None:
+def _add_bottom_border(paragraph: Any, color_hex: str = NAVY_HEX, size: str = "6") -> None:
     p_pr = paragraph._p.get_or_add_pPr()
     p_bdr = OxmlElement("w:pBdr")
     bottom = OxmlElement("w:bottom")
@@ -133,7 +136,7 @@ def _add_bottom_border(paragraph, color_hex: str = NAVY_HEX, size: str = "6") ->
     p_pr.append(p_bdr)
 
 
-def _add_section_heading(doc: Document, title: str) -> None:
+def _add_section_heading(doc: DocxDocument, title: str) -> None:
     p = doc.add_paragraph(style="Heading 1")
     p.paragraph_format.space_before = Pt(6.0)
     p.paragraph_format.space_after = Pt(2.8)
@@ -143,7 +146,7 @@ def _add_section_heading(doc: Document, title: str) -> None:
 
 
 def _add_right_tab_line(
-    doc: Document,
+    doc: DocxDocument,
     left_text: str,
     right_text: str,
     left_bold: bool = True,
@@ -166,7 +169,7 @@ def _add_right_tab_line(
     _add_styled_run(p, right_text, size_pt=right_size, bold=right_bold, color=MUTED_RGB)
 
 
-def _add_bullet(doc: Document, text: str) -> None:
+def _add_bullet(doc: DocxDocument, text: str) -> None:
     """Add a clean single-column hanging-indent Unicode bullet paragraph."""
     p = doc.add_paragraph(style="Normal")
     p.paragraph_format.left_indent = Inches(0.22)

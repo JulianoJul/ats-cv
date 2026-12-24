@@ -30,7 +30,7 @@ class LocalizedText(BaseModel):
     es: str = Field(min_length=1)
 
     def for_lang(self, lang: LanguageCode) -> str:
-        return getattr(self, lang)
+        return self.en if lang == "en" else self.es
 
 
 class LocalizedList(BaseModel):
@@ -38,7 +38,7 @@ class LocalizedList(BaseModel):
     es: list[str] = Field(min_length=1)
 
     def for_lang(self, lang: LanguageCode) -> list[str]:
-        return list(getattr(self, lang))
+        return list(self.en if lang == "en" else self.es)
 
 
 class PersonalMaster(BaseModel):

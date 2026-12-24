@@ -5,13 +5,14 @@ from __future__ import annotations
 from pathlib import Path
 
 from docx import Document
+from docx.document import Document as DocxDocument
 from docx.oxml.ns import qn
 
 from ats_cv.models import ResolvedCV
 from ats_cv.validate_pdf import HIGH_SCHOOL_TERMS, ValidationReport
 
 
-def _extract_docx_all_text(doc: Document) -> str:
+def _extract_docx_all_text(doc: DocxDocument) -> str:
     """Extract all visible text runs (including hyperlinks) in document order."""
     lines: list[str] = []
     for paragraph in doc.paragraphs:
@@ -22,7 +23,7 @@ def _extract_docx_all_text(doc: Document) -> str:
     return "\n".join(lines)
 
 
-def _is_single_column(doc: Document) -> bool:
+def _is_single_column(doc: DocxDocument) -> bool:
     for section in doc.sections:
         sect_pr = section._sectPr
         cols = sect_pr.find(qn("w:cols"))
@@ -33,8 +34,10 @@ def _is_single_column(doc: Document) -> bool:
     return True
 
 
-def _is_us_letter(doc: Document) -> bool:
+def _is_us_letter(doc: DocxDocument) -> bool:
     for section in doc.sections:
+        if section.page_width is None or section.page_height is None:
+            return False
         width_in = section.page_width.inches
         height_in = section.page_height.inches
         if abs(width_in - 8.5) > 0.05 or abs(height_in - 11.0) > 0.05:
